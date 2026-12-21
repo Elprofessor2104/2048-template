@@ -1,0 +1,161 @@
+# Contributor Guide
+
+## 1. Introduction
+
+This document describes the contribution guidelines and development workflow for the 2048 project.
+
+The objective is to ensure consistent code quality, collaboration between team members and reliable integration of changes.
+
+## 2. Branch Management Policy
+
+We use a GitHub Flow-inspired branching strategy.
+
+The `main` branch contains the stable version of the project.
+
+Developers must create a separate branch for each new feature, bug fix or documentation change.
+
+### Branch naming conventions
+
+Branches must follow these naming patterns:
+
+- `feature/issue-<number>-<description>` for new features.
+- `fix/issue-<number>-<description>` for bug fixes.
+- `docs/issue-<number>-<description>` for documentation changes.
+
+Examples:
+
+- `feature/issue-12-add-score`
+- `fix/issue-15-game-over`
+- `docs/issue-20-update-readme`
+
+Branches are created from `main` and pushed to the GitHub repository.
+
+## 3. Pull Request and Merge Policy
+
+All changes must be submitted through a Pull Request targeting `main`.
+
+A branch can be merged when:
+
+- The implementation is complete.
+- The code has been reviewed.
+- All automated CI checks pass.
+- There are no unresolved merge conflicts.
+- The Pull Request description explains the changes.
+
+When applicable, Pull Requests should reference their related issue using `Closes #<issue-number>`.
+
+## 4. Branch Protection and Permissions
+
+The `main` branch should be protected to prevent direct changes.
+
+The recommended protection rules are:
+
+- Require a Pull Request before merging.
+- Require successful CI checks.
+- Require at least one approval when team size and repository permissions allow it.
+- Restrict direct pushes to `main`.
+- Require branches to be up to date before merging.
+
+These rules must be configured in GitHub repository settings.
+
+## 5. Commit Message Conventions
+
+We use Conventional Commits.
+
+Commit messages follow this format:
+
+`<type>: <short description>`
+
+Accepted types include:
+
+- `feat`: a new feature.
+- `fix`: a bug fix.
+- `docs`: documentation changes.
+- `test`: adding or modifying tests.
+- `ci`: continuous integration changes.
+- `refactor`: code restructuring without changing functionality.
+
+Examples:
+
+- `feat: add score system`
+- `fix: correct game over detection`
+- `test: add grid movement tests`
+- `ci: add GitHub Actions Maven pipeline`
+
+## 6. Code Conventions
+
+The project is developed in Java.
+
+Contributors should:
+
+- Follow standard Java naming conventions.
+- Use PascalCase for class names.
+- Use camelCase for methods and variables.
+- Keep methods focused on a single responsibility.
+- Avoid unnecessary code duplication.
+- Write tests for new functionality and bug fixes.
+- Preserve the existing project structure.
+
+The project uses Maven for building and JUnit 4 for automated tests.
+
+## 7. Continuous Integration
+
+GitHub Actions is used to automate the build and testing process.
+
+The CI workflow is defined in:
+
+`.github/workflows/ci.yml`
+
+The workflow is triggered by:
+
+- Pushes to `main`.
+- Pushes to branches matching `feature/**` and `fix/**`.
+- Pull Requests targeting `main`.
+
+The pipeline:
+
+1. Checks out the repository.
+2. Sets up Java 11.
+3. Runs `mvn clean test`.
+4. Packages the application using `mvn package`.
+5. Uploads the generated JAR as a workflow artifact.
+
+Changes should only be merged when the CI workflow succeeds.
+
+## 8. Release Policy
+
+The project follows Semantic Versioning:
+
+`MAJOR.MINOR.PATCH`
+
+Examples:
+
+- `v1.0.0`: first stable release.
+- `v1.1.0`: new functionality.
+- `v1.1.1`: bug fixes.
+- `v2.0.0`: incompatible changes.
+
+Releases should be created when a set of features or fixes has been implemented, tested and approved.
+
+GitHub Releases should include the corresponding version tag and release notes.
+
+## 9. Issue Management
+
+Issues are used to track bugs, features and documentation tasks.
+
+Each issue should contain:
+
+- A clear title.
+- A description of the requested work.
+- The expected result.
+- An appropriate label when possible.
+
+Contributors should link their branches and Pull Requests to the corresponding issues.
+
+## 10. Team Collaboration
+
+Team members should communicate regularly about their tasks and progress.
+
+Before starting a task, contributors should check the existing issues and avoid duplicating work.
+
+Pull Requests should be kept focused and reasonably small to make reviews easier.
