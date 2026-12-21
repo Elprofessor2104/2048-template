@@ -1,0 +1,10 @@
+
+<type>(<scope>): <short description>
+
+# Types: feat, fix, docs, test, ci, refactor
+# Scope: game, grid, tests, pipeline, docs
+#
+# Explain WHY this change is needed, if necessary.
+#
+# Keep the subject short and use the imperative mood.
+# Example: ci(pipeline): add JaCoCo coverage report
