@@ -12,6 +12,13 @@
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <maven.compiler.release>11</maven.compiler.release>
+
+        <!-- SonarQube Cloud -->
+    <sonar.organization>elprofessor2104</sonar.organization>
+    <sonar.projectKey>Elprofessor2104_2048-template</sonar.projectKey>
+    <sonar.coverage.jacoco.xmlReportPaths>
+        ${project.build.directory}/site/jacoco/jacoco.xml
+    </sonar.coverage.jacoco.xmlReportPaths>
   </properties>
 
   <build>

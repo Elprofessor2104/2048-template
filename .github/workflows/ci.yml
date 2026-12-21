@@ -39,8 +39,6 @@ jobs:
         run: >
           mvn -B
           org.sonarsource.scanner.maven:sonar-maven-plugin:sonar
-          -Dsonar.projectKey=Elprofessor2104_2048-template
-          -Dsonar.organization=elprofessor2104
 
 
 
