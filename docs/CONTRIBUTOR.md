@@ -46,17 +46,17 @@ When applicable, Pull Requests should reference their related issue using `Close
 
 ## 4. Branch Protection and Permissions
 
-The `main` branch should be protected to prevent direct changes.
+The `main` branch is protected through GitHub repository rulesets.
 
-The recommended protection rules are:
+The following protection rules are enabled:
 
 - Require a Pull Request before merging.
-- Require successful CI checks.
-- Require at least one approval when team size and repository permissions allow it.
-- Restrict direct pushes to `main`.
+- Require successful CI checks before merging.
 - Require branches to be up to date before merging.
+- Block force pushes.
+- Restrict branch deletion.
 
-These rules must be configured in GitHub repository settings.
+These rules help prevent accidental changes and ensure that modifications are validated before being integrated into `main`.
 
 ## 5. Commit Message Conventions
 
@@ -138,6 +138,10 @@ Examples:
 Releases should be created when a set of features or fixes has been implemented, tested and approved.
 
 GitHub Releases should include the corresponding version tag and release notes.
+
+The first release of the project, `v1.0.0`, has been published on GitHub.
+
+It includes release notes and a ZIP archive containing the packaged Java application (JAR file).
 
 ## 9. Issue Management
 
