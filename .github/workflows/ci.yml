@@ -38,3 +38,10 @@ jobs:
         with:
           name: 2048-application
           path: target/*.jar
+
+      - name: Upload JaCoCo coverage report
+        uses: actions/upload-artifact@v4
+        with:
+          name: jacoco-coverage-report
+          path: target/site/jacoco/
+          if-no-files-found: error
