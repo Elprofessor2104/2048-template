@@ -143,6 +143,37 @@ The first release of the project, `v1.0.0`, has been published on GitHub.
 
 It includes release notes and a ZIP archive containing the packaged Java application (JAR file).
 
+### Automated release process
+
+Releases are published automatically using GitHub Actions
+when a new version tag is pushed to the repository.
+
+Before creating a release, contributors must ensure that
+the changes have been merged into main and that the CI
+pipeline has succeeded for the corresponding commit.
+
+For example, to publish version 1.0.1:
+
+```bash
+git switch main
+git pull --ff-only origin main
+git tag -a v1.0.1 -m "Release v1.0.1"
+git push origin v1.0.1
+```
+
+The release workflow verifies the CI result, builds the
+application, runs the tests and quality checks, and
+publishes the executable JAR on GitHub Releases.
+
+Users can download the JAR and launch the game with:
+
+```bash
+java -jar 2048-1.0.1.jar
+```
+
+Java 11 or later is required.
+
+
 ## 9. Issue Management
 
 Issues are used to track bugs, features and documentation tasks.
