@@ -84,19 +84,45 @@ Examples:
 
 ## 6. Code Conventions
 
-The project is developed in Java.
+The project is developed in Java 11 with Maven and JUnit 4.
 
-Contributors should:
+### Automatically checked rules
 
-- Follow standard Java naming conventions.
-- Use PascalCase for class names.
-- Use camelCase for methods and variables.
+Our code conventions are checked by Checkstyle in the CI pipeline. Rules are defined in `config/checkstyle.xml`.
+If the code breaks one of them, build fails and the PR cannot be merged.
+
+Contributors must:
+
+- Use PascalCase for class names, for example `GameController`.
+- Use camelCase for methods, fields, parameters and variables, for example `moveLeft` or `highestScore`. Underscores are not allowed, so `tile1_dub` is rejected.
+- Write package names in lowercase, for example `be.unamur.game2048.models`.
+- Indent code with 4 spaces, without tabs.
+- Write one statement per line.
+- Avoid empty blocks such as `if (done) { }`.
+- Remove unused imports.
+- Keep lines under 140 characters.
+
+To check the rules before pushing, run:
+
+```
+mvn verify
+```
+
+### Recommended rules
+
+Some common Java conventions are not followed by the original template code yet, so they are not checked automatically.
+New code should still follow them:
+
+- Write constants in uppercase, for example `SIDE_LENGTH`.
+- Use braces for every `if` and `for`, even with a single line.
+- Import classes one by one instead of using `*`.
+
+### General practices
+
 - Keep methods focused on a single responsibility.
 - Avoid unnecessary code duplication.
 - Write tests for new functionality and bug fixes.
 - Preserve the existing project structure.
-
-The project uses Maven for building and JUnit 4 for automated tests.
 
 ## 7. Continuous Integration
 
