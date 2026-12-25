@@ -101,11 +101,11 @@ public class Test2048 {
     public void testTileCanMergeWithSame(){
         // Arrange
         Tile tile1 = new Tile(2);
-        Tile tile1_dub = new Tile(2);
+        Tile tile1Dub = new Tile(2);
 
         // Assert
         // assertFalse(tile1.canMergeWith(tile1));
-        assertTrue(tile1.canMergeWith(tile1_dub));
+        assertTrue(tile1.canMergeWith(tile1Dub));
     }
 
     @Test
