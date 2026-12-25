@@ -1,0 +1,26 @@
+name: Branch name check
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  branch-name:
+    name: Check branch name
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check that the branch name follows the convention
+        env:
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          pattern='^(feature|fix|docs)/issue-[0-9]+-[a-z0-9-]+$'
+          if [[ "$BRANCH" =~ $pattern ]]; then
+            echo "Branch name '$BRANCH' follows the convention."
+          else
+            echo "::error::Branch '$BRANCH' must be named feature|fix|docs/issue-<number>-<description> (see docs/CONTRIBUTOR.md)."
+            exit 1
+          fi
