@@ -126,7 +126,7 @@ New code should still follow them:
 
 ## 7. Continuous Integration
 
-GitHub Actions is used to automate the build and testing process.
+GitHub Actions is used to automate the build, the tests and the quality checks.
 
 The CI workflow is defined in:
 
@@ -142,11 +142,20 @@ The pipeline:
 
 1. Checks out the repository.
 2. Sets up Java 11.
-3. Runs `mvn clean test`.
-4. Packages the application using `mvn package`.
-5. Uploads the generated JAR as a workflow artifact.
+3. Runs `mvn clean test` to compile the project and run the tests.
+4. Runs `mvn verify`, which packages the application and runs the quality checks (Checkstyle and the coverage threshold).
+5. Runs the SonarQube Cloud analysis. On `main`, it waits for the Quality Gate result.
+6. Uploads the JAR and the JaCoCo coverage report as workflow artifacts.
 
 Changes should only be merged when the CI workflow succeeds.
+
+### Telemetry and alerts
+
+The pipeline collects telemetry on every run and acts on it:
+
+- SonarQube Cloud shows the coverage, bugs and code smells of the project on its dashboard.
+- JaCoCo measures the share of lines covered by tests. If it drops below 35%, the build fails. This threshold is the current coverage level, so coverage cannot decrease.
+- `.github/workflows/alerts.yml` watches the `Java CI` and `Release` workflows. When one of them fails, it opens an issue labelled `ci-alert` with a link to the failed run. If the same workflow fails again on the same branch, it adds a comment to that issue instead of opening a new one.
 
 ## 8. Release Policy
 
