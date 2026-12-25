@@ -51,10 +51,14 @@ The `main` branch is protected through GitHub repository rulesets.
 The following protection rules are enabled:
 
 - Require a Pull Request before merging.
+- Require one approving review before merging.
 - Require successful CI checks before merging.
+- Require the branch name check to pass.
 - Require branches to be up to date before merging.
 - Block force pushes.
 - Restrict branch deletion.
+
+The branch name check (`.github/workflows/branch-name.yml`) runs on every PR. If the branch name does not follow the conventions of section 2, the check fails and the Pull Request cannot be merged.
 
 These rules help prevent accidental changes and ensure that modifications are validated before being integrated into `main`.
 
