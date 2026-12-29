@@ -24,9 +24,9 @@ Branches must follow these naming patterns:
 
 Examples:
 
-- `feature/issue-12-add-score`
-- `fix/issue-15-game-over`
-- `docs/issue-20-update-readme`
+- `feature/issue-10-checkstyle-conventions`
+- `fix/issue-2-grid-init`
+- `docs/issue-3-documentation`
 
 Branches are created from `main` and pushed to the GitHub repository.
 
@@ -233,3 +233,59 @@ Team members should communicate regularly about their tasks and progress.
 Before starting a task, contributors should check the existing issues and avoid duplicating work.
 
 Pull Requests should be kept focused and reasonably small to make reviews easier.
+
+
+## 11. How to Contribute
+
+Follow these steps to contribute to the project:
+
+1. **Choose or create an issue**
+   - Check the existing issues before starting new work.
+   - Make sure the task is clear and has not already been assigned.
+
+2. **Create a branch**
+   - Start from the latest `main` branch.
+   - Use the naming conventions described above:
+     - `feature/issue-<number>-<description>`
+     - `fix/issue-<number>-<description>`
+     - `docs/issue-<number>-<description>`
+
+3. **Make your changes**
+   - Follow the project's Java coding conventions.
+   - Add or update tests when necessary.
+   - Run the tests and quality checks locally.
+
+4. **Commit your changes**
+   - Follow the Conventional Commits format.
+   - Use clear and meaningful commit messages.
+
+5. **Open a Pull Request**
+   - Push your branch to the repository.
+   - Open a Pull Request targeting `main`.
+   - Link the related issue and describe your changes.
+
+6. **Wait for review and CI checks**
+   - At least one approval from another contributor is required.
+   - The `Build and test` GitHub Actions check must pass.
+   - Address any requested changes before merging.
+
+7. **Merge the Pull Request**
+   - Make sure the branch is up to date with `main`.
+   - Merge only after the required approval and successful checks.
+   - Delete the feature branch after merging, if appropriate.
+
+### Contribution workflow
+
+```mermaid
+flowchart TD
+    A[Choose or create an issue] --> B[Create a branch from main]
+    B --> C[Make changes and add tests]
+    C --> D[Commit using Conventional Commits]
+    D --> E[Push branch and open Pull Request]
+    E --> F[GitHub Actions CI checks]
+    F --> G[At least one approval]
+    G --> H{Checks passed and approved?}
+    H -->|No| C
+    H -->|Yes| I[Merge into main]
+    I --> J[Close issue and clean up branch]
+```
